@@ -9,7 +9,6 @@ import threading
 import logging
 
 from time import sleep
-from distutils.dir_util import copy_tree
 
 mounts = list()
 
@@ -164,7 +163,7 @@ class MemoryFS:
                                f"{source}/", f"{dest}/"],
                                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             else:
-                copy_tree(source, dest, preserve_symlinks=True)
+                shutil.copytree(source, dest, symlinks=True, dirs_exist_ok=True)
             subprocess.run(["sync"])
             return True
         return False

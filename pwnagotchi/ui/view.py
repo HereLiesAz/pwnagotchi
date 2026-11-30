@@ -20,6 +20,7 @@ from pwnagotchi.voice import Voice
 
 WHITE = 0x00  # white is actually black on jays image
 BLACK = 0xFF  # black is actually white on jays image
+ROOT = None  # set once a View is constructed; stays None if reboot() runs before UI setup
 
 
 class View(object):
